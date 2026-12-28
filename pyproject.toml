@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solarpegel"
+description = "Local, read-only MCP server for the Solakon ONE balcony battery"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "licenses/*"]
+authors = [{ name = "Jürgen Koller Software GmbH" }]
+requires-python = ">=3.11"
+dependencies = ["pymodbus==3.8.6", "tzdata; platform_system == 'Windows'"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+solarpegel = "solarpegel.__main__:main"
+
+[tool.setuptools]
+packages = ["solarpegel"]
+
+[tool.setuptools.dynamic]
+version = { attr = "solarpegel.version.AGENT_VERSION" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

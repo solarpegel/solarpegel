@@ -1,0 +1,15 @@
+services:
+  solarpegel:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      SOLARPEGEL_IP: ${SOLARPEGEL_IP:?address of the ONE}
+      SOLARPEGEL_METER:
+      SOLARPEGEL_MULTIPHASE:
+    volumes:
+      - solarpegel:/data
+
+volumes:
+  solarpegel:

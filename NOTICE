@@ -1,0 +1,11 @@
+Solarpegel
+Copyright 2026 Jürgen Koller Software GmbH
+
+Register addresses, types and scales are taken from the official Home
+Assistant integration for the Solakon ONE
+(https://github.com/solakon-de/solakon-one-homeassistant), Copyright (c) 2025
+Solakon GmbH, MIT licence, see licenses/solakon-one-homeassistant.txt.
+
+The licence does not cover the name "Solarpegel" or its logo.
+Solakon and Solakon ONE are names of their respective owner. This project is
+independent and not affiliated with or endorsed by Solakon.
