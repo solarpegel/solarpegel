@@ -1,0 +1,17 @@
+name: Observation or problem
+description: Something is wrong, missing or explained incorrectly
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Model and firmware
+      description: Ask your assistant for `get_device`
+  - type: textarea
+    attributes:
+      label: Report
+      description: Output of `create_report`. Please read it before posting.
+      render: json
