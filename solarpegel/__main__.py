@@ -111,7 +111,7 @@ def parse(argv=None):
                         help="is the ONE part of a multi-phase system?")
     parser.add_argument("--interval", type=float, default=5.0, help="seconds between two readings")
     parser.add_argument("--new-token", action="store_true", help="replace the access token")
-    parser.add_argument("--token", help=argparse.SUPPRESS)
+    parser.add_argument("--token", default=env("SOLARPEGEL_TOKEN"), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if not args.ip:
         parser.error("--ip is missing: the address of the ONE in your home network")
