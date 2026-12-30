@@ -1,6 +1,6 @@
 services:
   solarpegel:
-    build: .
+    image: ghcr.io/solarpegel/solarpegel:latest
     restart: unless-stopped
     ports:
       - "8765:8765"

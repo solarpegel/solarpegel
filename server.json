@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.solarpegel/solarpegel",
+  "title": "Solarpegel",
+  "description": "Read-only local server for the Solakon ONE balcony battery: ask what it is doing and why.",
+  "repository": {
+    "url": "https://github.com/solarpegel/solarpegel",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/solarpegel/solarpegel:0.1.1",
+      "runtimeHint": "docker",
+      "runtimeArguments": [
+        {"type": "named", "name": "-p", "value": "127.0.0.1:8765:8765", "description": "Port on this computer"},
+        {"type": "named", "name": "-v", "value": "solarpegel:/data", "description": "Volume for the history"}
+      ],
+      "environmentVariables": [
+        {"name": "SOLARPEGEL_IP", "description": "Address of the ONE in your home network", "isRequired": true},
+        {"name": "SOLARPEGEL_TOKEN", "description": "Access token of your choice, long and random", "isRequired": true, "isSecret": true}
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8765/mcp",
+        "headers": [
+          {
+            "name": "Authorization",
+            "description": "The same token as SOLARPEGEL_TOKEN",
+            "value": "Bearer {token}",
+            "variables": {"token": {"description": "Access token", "isRequired": true, "isSecret": true}},
+            "isRequired": true
+          }
+        ]
+      }
+    }
+  ]
+}

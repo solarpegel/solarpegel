@@ -50,7 +50,7 @@ Alle Optionen: `solarpegel --help`. Ausprobieren ohne Gerät: siehe [README.md](
 
 ## Gut zu wissen
 
-- **Frühe Version.** Getestet mit dem Simulator aus diesem Repository, noch nicht an einem echten Gerät.
+- **Frühe Version.** Getestet mit dem Simulator aus diesem Repository und einige Minuten an einer echten ONE.
   Rückmeldungen sind willkommen.
 - **Nur lesend.** Hier gibt es keinen Code, der in die ONE schreibt.
 - **Nur veröffentlichte Register.** Verwendet werden Register, die die

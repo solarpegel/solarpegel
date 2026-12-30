@@ -79,7 +79,8 @@ Signs: `battery_w` positive = discharging, `meter_w` positive = import, `output_
 
 ## Good to know
 
-- **Early version.** Tested with the simulator in this repository, not yet with a real device. Reports are welcome.
+- **Early version.** Tested with the simulator in this repository and for a few minutes on one real ONE.
+  Reports are welcome.
 - **Read-only.** There is no code here that writes to the ONE.
 - **Only published registers.** It uses registers that the
   [official Home Assistant integration](https://github.com/solakon-de/solakon-one-homeassistant) publishes. Grid import
